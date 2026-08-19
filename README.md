@@ -2,13 +2,15 @@
 
 ## 배포 설정
 
-- ASGI 앱 진입점: `test:app`
+- GenOS 진입 모듈: `service.py`
+- GenOS ASGI 객체: `service`
 - Python 의존성: `requirements.txt`
 - 헬스체크: `GET /health`
 - 도구 목록: `POST /mcp/list`
 - 도구 호출: `POST /mcp/call`
 
-GenOS가 `test.py`의 `app` 객체를 import해 서버를 구동합니다.
+GenOS가 내부적으로 `from service import service`를 실행합니다. `service.py`는
+`test.py`의 FastAPI `app` 객체를 `service`라는 이름으로 노출합니다.
 
 ## 등록된 도구
 
