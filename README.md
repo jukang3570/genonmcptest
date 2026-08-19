@@ -9,8 +9,8 @@
 - 도구 목록: `POST /mcp/list`
 - 도구 호출: `POST /mcp/call`
 
-GenOS가 내부적으로 `from service import service`를 실행합니다. `service.py`는
-`test.py`의 FastAPI `app` 객체를 `service`라는 이름으로 노출합니다.
+GenOS가 내부적으로 `from service import service`를 실행합니다. MCP 구현과
+FastAPI `service` 객체는 모두 `service.py` 하나에 들어 있습니다.
 
 ## 등록된 도구
 
@@ -20,7 +20,7 @@ GenOS가 내부적으로 `from service import service`를 실행합니다. `serv
 
 ## 새로운 도구 등록
 
-`test.py`에 타입 힌트와 docstring을 가진 함수를 추가합니다.
+`service.py`에 타입 힌트와 docstring을 가진 함수를 추가합니다.
 
 ```python
 @mcp.tool()
