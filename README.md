@@ -2,15 +2,15 @@
 
 ## 배포 설정
 
-- GenOS 진입 모듈: `service.py`
-- GenOS ASGI 객체: `service`
+- GenOS 진입 모듈: `main.py`
+- GenOS ASGI 객체: `app`
 - Python 의존성: `requirements.txt`
 - 헬스체크: `GET /health`
 - 도구 목록: `POST /mcp/list`
 - 도구 호출: `POST /mcp/call`
 
-GenOS가 내부적으로 `from service import service`를 실행합니다. MCP 구현과
-FastAPI `service` 객체는 모두 `service.py` 하나에 들어 있습니다.
+GenOS entrypoint가 저장소의 `main.py`를 감지해 FastAPI `app`을 구동합니다.
+실제 MCP 구현은 `service.py`에 있으며 `main.py`가 이를 ASGI 앱으로 노출합니다.
 
 GenOS가 서비스를 `/mcp` 경로 아래에 mount할 때 내부 앱에는 `/list`와
 `/call`이 전달될 수 있으므로 두 내부 경로도 호환용 별칭으로 제공합니다.
