@@ -12,6 +12,9 @@
 GenOS가 내부적으로 `from service import service`를 실행합니다. MCP 구현과
 FastAPI `service` 객체는 모두 `service.py` 하나에 들어 있습니다.
 
+GenOS가 서비스를 `/mcp` 경로 아래에 mount할 때 내부 앱에는 `/list`와
+`/call`이 전달될 수 있으므로 두 내부 경로도 호환용 별칭으로 제공합니다.
+
 ## 등록된 도구
 
 - `echo(message: str)`: 입력 문자열 반환

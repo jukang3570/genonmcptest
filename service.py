@@ -152,6 +152,7 @@ def health() -> dict[str, str]:
     return {"status": "ok"}
 
 
+@service.post("/list", include_in_schema=False)
 @service.post("/mcp/list")
 def mcp_list(
     body: dict[str, Any] | None = Body(default=None),
@@ -161,6 +162,7 @@ def mcp_list(
     return ok({"tools": mcp.list_tools()})
 
 
+@service.post("/call", include_in_schema=False)
 @service.post("/mcp/call")
 def mcp_call(
     body: dict[str, Any] | None = Body(default=None),
